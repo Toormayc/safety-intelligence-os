@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="SAFETY INTELLIGENCE OS — Plataforma inteligente de gestão de segurança do trabalho da ESFONT COMPANY.">
+<title>SAFETY INTELLIGENCE OS | ESFONT COMPANY</title>
+<style>
+:root{--bg:#07111f;--panel:#0d1b2d;--panel2:#10243a;--blue:#38bdf8;--cyan:#67e8f9;--text:#edf5ff;--muted:#9bb0c8;--line:rgba(148,190,225,.16);--green:#38d39f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(7,17,31,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.04em}
+.logo{width:42px;height:42px;border:1px solid #38bdf8;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#153c5c,#07111f);color:var(--cyan);font-size:22px;font-weight:900;box-shadow:0 0 24px #38bdf822}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.18em;font-weight:600}
+.links{display:flex;align-items:center;gap:24px;color:var(--muted);font-size:14px}
+.links a:hover{color:white}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:10px;border:1px solid #38bdf8;background:linear-gradient(135deg,#0284c7,#0e7490);color:white;font-weight:700;box-shadow:0 8px 30px #0284c733;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.btn.secondary{background:#10243a;border-color:var(--line);box-shadow:none}
+.hero{padding:90px 0 75px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:600px;height:600px;border-radius:50%;background:#0284c71a;filter:blur(90px);top:-200px;right:-120px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:55px;position:relative}
+.eyebrow{display:inline-flex;gap:9px;align-items:center;color:var(--cyan);border:1px solid #38bdf833;background:#0b2234;padding:7px 12px;border-radius:30px;font-size:12px;font-weight:700;letter-spacing:.08em}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+h1{font-size:clamp(40px,6vw,70px);line-height:1.07;letter-spacing:-.045em;margin:22px 0}
+.grad{background:linear-gradient(90deg,#eaf7ff,#67e8f9,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:18px;max-width:620px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin:30px 0}
+.trust{display:flex;gap:20px;flex-wrap:wrap;color:#a8bfd4;font-size:12px}
+.trust span:before{content:"✓";color:var(--green);margin-right:7px}
+.preview{border:1px solid #2a4964;background:linear-gradient(145deg,#112840,#091525);border-radius:20px;padding:18px;box-shadow:0 30px 90px #0008;transform:perspective(1000px) rotateY(-4deg)}
+.preview-top{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 15px;font-size:12px;color:var(--muted)}
+.live{color:var(--green);font-size:11px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.metric{padding:14px;background:#0a1929;border:1px solid var(--line);border-radius:12px}
+.metric small{color:var(--muted);font-size:10px}.metric strong{display:block;font-size:23px;margin-top:5px}
+.chart{margin-top:12px;background:#0a1929;border:1px solid var(--line);border-radius:12px;padding:17px}
+.chart h3{font-size:12px;margin-bottom:16px}
+.bars{height:105px;display:flex;align-items:end;gap:9px;border-bottom:1px solid var(--line);padding:0 4px}
+.bars i{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(#67e8f9,#0284c7);opacity:.85}
+.alert{margin-top:12px;padding:12px;border:1px solid #38d39f33;background:#0b2827;border-radius:10px;color:#a9f4d7;font-size:11px}
+section{padding:78px 0}
+.section-head{text-align:center;max-width:720px;margin:0 auto 42px}
+.section-head .eyebrow{margin-bottom:16px}
+h2{font-size:clamp(29px,4vw,43px);line-height:1.2;letter-spacing:-.03em}
+.section-head p{color:var(--muted);margin-top:13px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{background:linear-gradient(145deg,#10243a,#0a1727);border:1px solid var(--line);border-radius:16px;padding:25px;transition:.25s}
+.card:hover{border-color:#38bdf866;transform:translateY(-4px)}
+.ico{width:47px;height:47px;border-radius:13px;background:#0d3550;border:1px solid #38bdf833;display:grid;place-items:center;font-size:22px;margin-bottom:18px}
+.card h3{font-size:18px;margin-bottom:9px}
+.card p{color:var(--muted);font-size:14px}
+.band{background:linear-gradient(110deg,#0b2034,#0b1728);border-block:1px solid var(--line)}
+.band-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.band p{color:var(--muted);margin:17px 0}
+.features{display:grid;gap:12px;margin-top:20px}
+.features li{list-style:none;color:#d4e5f4}
+.features li:before{content:"✓";color:var(--green);margin-right:10px}
+.price-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.price{padding:28px;border:1px solid var(--line);background:#0d1b2d;border-radius:16px}
+.price.featured{border-color:var(--blue);box-shadow:0 0 35px #0284c71c}
+.price h3{font-size:20px}.price p{color:var(--muted);font-size:14px;margin:9px 0 20px}
+.price .tag{font-size:12px;color:var(--cyan);font-weight:700}
+.price ul{margin:20px 0;min-height:130px}
+.price li{list-style:none;color:#c5d7e7;font-size:13px;margin:8px 0}
+.price li:before{content:"✓";color:var(--green);margin-right:8px}
+.price .btn{width:100%}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:20px}
+.cta{padding:45px;border:1px solid #38bdf844;border-radius:20px;background:radial-gradient(ellipse at top right,#0d4261,#0b1b2c 60%);text-align:center}
+.cta p{color:var(--muted);margin:14px auto 24px;max-width:600px}
+footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:850px){.hero-grid,.band-grid{grid-template-columns:1fr}.preview{transform:none}.cards,.price-cards{grid-template-columns:1fr 1fr}.links a:not(.btn){display:none}.hero{padding-top:60px}}
+@media(max-width:560px){.cards,.price-cards{grid-template-columns:1fr}.nav{height:66px}.brand{font-size:12px}.nav>.btn{padding:9px 12px;font-size:12px}.hero p{font-size:16px}.cta{padding:30px 20px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio"><span class="logo">S</span><span>SAFETY INTELLIGENCE OS<small>ESFONT COMPANY</small></span></a>
+    <nav class="links"><a href="#solucoes">Soluções</a><a href="#tecnologia">Tecnologia</a><a href="#planos">Planos</a><a href="#contato">Contato</a></nav>
+    <a class="btn" href="#planos">Conhecer a plataforma ↗</a>
+  </div>
+</header>
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> INTELLIGENT INDUSTRIAL SAFETY</span>
+      <h1>Segurança do trabalho.<br><span class="grad">Inteligência em cada decisão.</span></h1>
+      <p>Uma nova geração de tecnologia para gestão de riscos, inspeções e prevenção. Transforme dados de segurança em decisões mais rápidas, organizadas e inteligentes.</p>
+      <div class="actions"><a class="btn" href="#solucoes">Explorar soluções →</a><a class="btn secondary" href="#contato">Solicitar demonstração</a></div>
+      <div class="trust"><span>Gestão integrada</span><span>Visão inteligente</span><span>Relatórios profissionais</span></div>
+    </div>
+    <div class="preview" aria-label="Prévia ilustrativa do painel de segurança">
+      <div class="preview-top"><strong>SAFETY COMMAND CENTER</strong><span class="live">● DEMO VISUAL</span></div>
+      <div class="metrics"><div class="metric"><small>Inspeções</small><strong>128</strong></div><div class="metric"><small>Riscos ativos</small><strong>08</strong></div><div class="metric"><small>Ações concluídas</small><strong>94%</strong></div></div>
+      <div class="chart"><h3>Indicador de segurança • demonstração</h3><div class="bars"><i style="height:35%"></i><i style="height:52%"></i><i style="height:43%"></i><i style="height:67%"></i><i style="height:58%"></i><i style="height:82%"></i><i style="height:73%"></i><i style="height:94%"></i></div></div>
+      <div class="alert">✓ Painel ilustrativo — dados demonstrativos, não operacionais</div>
+    </div>
+  </div>
+</section>
+<section id="solucoes">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">PLATAFORMA INTEGRADA</span><h2>Todas as ferramentas de segurança.<br><span class="grad">Em um único ambiente.</span></h2><p>Uma plataforma planejada para profissionais, consultorias e empresas que querem elevar o nível da gestão de segurança ocupacional.</p></div>
+    <div class="cards">
+      <article class="card"><div class="ico">▦</div><h3>Dashboard inteligente</h3><p>Indicadores, pendências, inspeções, riscos e visão consolidada das operações.</p></article>
+      <article class="card"><div class="ico">✓</div><h3>Inspeções digitais</h3><p>Checklists, evidências fotográficas, registros de campo e acompanhamento de não conformidades.</p></article>
+      <article class="card"><div class="ico">◉</div><h3>Safety Vision AI</h3><p>Preparação para análise assistida por IA de imagens, EPIs e situações potencialmente inseguras.</p></article>
+      <article class="card"><div class="ico">◇</div><h3>Gestão de riscos</h3><p>Organização de perigos, matriz de risco, APR e planos de prevenção e ação.</p></article>
+      <article class="card"><div class="ico">▤</div><h3>Relatórios profissionais</h3><p>Documentação, histórico de inspeções, evidências e relatórios exportáveis.</p></article>
+      <article class="card"><div class="ico">▣</div><h3>Treinamentos e equipes</h3><p>Estrutura para acompanhar capacitações, certificados, trabalhadores e vencimentos.</p></article>
+    </div>
+  </div>
+</section>
+<section class="band" id="tecnologia">
+  <div class="wrap band-grid">
+    <div><span class="eyebrow">TECNOLOGIA E PREVENÇÃO</span><h2 style="margin-top:18px">Mais visibilidade.<br><span class="grad">Melhores decisões.</span></h2><p>Uma experiência digital moderna, projetada para apoiar a rotina de segurança com dados organizados, registros rastreáveis e recursos inteligentes que evoluem com a operação.</p><a class="btn" href="#contato">Conhecer o projeto →</a></div>
+    <div class="card"><h3>Plataforma preparada para evolução</h3><ul class="features"><li>Experiência responsiva para celular e computador</li><li>Contas e áreas separadas por cliente</li><li>Banco de dados e autenticação seguros</li><li>Integração futura com serviços de IA</li><li>Gestão de planos e acesso por assinatura</li><li>Referências de gestão de risco e segurança industrial</li></ul></div>
+  </div>
+</section>
+<section id="planos">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">ACESSO PARA PROFISSIONAIS E EMPRESAS</span><h2>Um sistema. <span class="grad">Diferentes possibilidades.</span></h2><p>Conheça os modelos de assinatura previstos para a plataforma. Valores e recursos finais serão definidos no lançamento.</p></div>
+    <div class="price-cards">
+      <article class="price"><span class="tag">PARA PROFISSIONAIS</span><h3>Individual</h3><p>Para engenheiros e técnicos de segurança.</p><ul><li>Gestão de inspeções</li><li>Registros e evidências</li><li>Relatórios profissionais</li></ul><a class="btn secondary" href="#contato">Tenho interesse</a></article>
+      <article class="price featured"><span class="tag">PARA CONSULTORIAS</span><h3>Profissional</h3><p>Para equipes e consultorias com múltiplos projetos.</p><ul><li>Recursos do plano Individual</li><li>Organização de projetos e clientes</li><li>Gestão de riscos e ações</li></ul><a class="btn" href="#contato">Tenho interesse</a></article>
+      <article class="price"><span class="tag">PARA ORGANIZAÇÕES</span><h3>Empresarial</h3><p>Para empresas com operações e equipes.</p><ul><li>Gestão centralizada</li><li>Estrutura multiusuário</li><li>Indicadores e acompanhamento</li></ul><a class="btn secondary" href="#contato">Tenho interesse</a></article>
+    </div>
+    <p class="note">Planos demonstrativos. Cadastro, cobrança e liberação automática de assinaturas serão implementados em etapas posteriores.</p>
+  </div>
+</section>
+<section id="contato">
+  <div class="wrap"><div class="cta"><span class="eyebrow">ESFONT COMPANY</span><h2 style="margin-top:17px">O futuro da segurança começa <span class="grad">com inteligência.</span></h2><p>SAFETY INTELLIGENCE OS — uma plataforma em desenvolvimento para modernizar a gestão de segurança do trabalho.</p><a class="btn" href="mailto:contato@esfontcompany.com">Entrar em contato ↗</a></div></div>
+</section>
+</main>
+<footer><div class="wrap footer"><span>© 2026 ESFONT COMPANY • SAFETY INTELLIGENCE OS</span><span>Plataforma em desenvolvimento. Recursos apresentados são conceituais.</span></div></footer>
+</body>
+</html>
