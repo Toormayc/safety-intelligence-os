@@ -684,7 +684,6 @@ SAFETY INTELLIGENCE OS · ESFONT COMPANY
 </main>
 </div>
 
-<script>
 const keys = {
   inspections: 'sios_inspections',
   risks: 'sios_risks',
@@ -694,18 +693,19 @@ const keys = {
 };
 
 const viewInfo = {
-  dashboard: ['Visão geral', 'Acompanhe os principais indicadores de segurança.'],
+  dashboard: ['Centro de comando', 'Visão operacional da segurança e prevenção de riscos.'],
   inspections: ['Inspeções', 'Registre e acompanhe inspeções de segurança.'],
   risks: ['Gestão de riscos', 'Identifique e acompanhe os riscos ocupacionais.'],
-  epis: ['Controle de EPIs', 'Gerencie entregas e controles de equipamentos.'],
-  incidents: ['Ocorrências', 'Registre incidentes e acidentes de trabalho.'],
+  epis: ['Controle de EPIs', 'Gerencie verificações de equipamentos.'],
+  incidents: ['Incidentes', 'Registre e acompanhe ocorrências.'],
   vision: ['Safety Vision', 'Registre imagens e observações de segurança.'],
-  reports: ['Relatórios', 'Consulte os registros e exporte seus dados.']
+  reports: ['Relatórios', 'Consulte e exporte seus registros.']
 };
 
 function getData(key) {
   try {
-    return JSON.parse(localStorage.getItem(keys[key]) || '[]');
+    const data = JSON.parse(localStorage.getItem(keys[key]) || '[]');
+    return Array.isArray(data) ? data : [];
   } catch {
     return [];
   }
@@ -717,8 +717,10 @@ function saveData(key, data) {
 
 function addData(key, item) {
   const data = getData(key);
+
   item.id = Date.now() + Math.floor(Math.random() * 1000);
   item.createdAt = new Date().toLocaleString('pt-BR');
+
   data.unshift(item);
   saveData(key, data);
   render();
@@ -740,17 +742,14 @@ function showView(view) {
   });
 
   document.querySelectorAll('.nav button').forEach(button => {
-    button.classList.toggle(
-      'active',
-      button.dataset.view === view
-    );
+    button.classList.toggle('active', button.dataset.view === view);
   });
 
   const info = viewInfo[view];
 
   if (info) {
     const title = document.getElementById('pageTitle');
-    const description = document.getElementById('pageDescription');
+    const description = document.getElementById('pageDesc');
 
     if (title) title.textContent = info[0];
     if (description) description.textContent = info[1];
@@ -758,6 +757,306 @@ function showView(view) {
 
   render();
 }
+
+document.querySelectorAll('.nav button').forEach(button => {
+  button.addEventListener('click', () => {
+    showView(button.dataset.view);
+  });
+});
+
+function makeTable(key, columns) {
+  const data = getData(key);
+
+  if (!data.length) {
+    return '<div class="empty">Nenhum registro cadastrado.</div>';
+  }
+
+  return `
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            ${columns.map(col => `<th>${col.label}</th>`).join('')}
+            <th>Ação</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${data.map(item => `
+            <tr>
+              ${columns.map(col => `
+                <td>${safe(item[col.field] || '-')}</td>
+              `).join('')}
+              <td>
+                <button class="btn danger small"
+                  onclick="deleteRecord('${key}', ${item.id})">
+                  Excluir
+                </button>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function deleteRecord(key, id) {
+  if (!confirm('Deseja excluir este registro?')) return;
+
+  saveData(
+    key,
+    getData(key).filter(item => item.id !== id)
+  );
+
+  render();
+}
+
+function render() {
+  const inspections = getData('inspections');
+  const risks = getData('risks');
+  const epis = getData('epis');
+  const incidents = getData('incidents');
+  const vision = getData('vision');
+
+  const metrics = {
+    mIns: inspections.length,
+    mRisk: risks.length,
+    mEpi: epis.filter(x => x.status !== 'Conforme').length,
+    mInc: incidents.length
+  };
+
+  Object.entries(metrics).forEach(([id, value]) => {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value;
+  });
+
+  const tables = {
+    inspectionList: ['inspections', [
+      {label: 'Área', field: 'area'},
+      {label: 'Responsável', field: 'responsavel'},
+      {label: 'Tipo', field: 'tipo'},
+      {label: 'Resultado', field: 'resultado'},
+      {label: 'Observações', field: 'obs'}
+    ]],
+
+    riskList: ['risks', [
+      {label: 'Área', field: 'area'},
+      {label: 'Perigo', field: 'perigo'},
+      {label: 'Severidade', field: 'sev'},
+      {label: 'Status', field: 'status'},
+      {label: 'Ação', field: 'acao'}
+    ]],
+
+    epiList: ['epis', [
+      {label: 'Colaborador', field: 'pessoa'},
+      {label: 'EPI', field: 'epi'},
+      {label: 'Status', field: 'status'},
+      {label: 'Data', field: 'data'}
+    ]],
+
+    incidentList: ['incidents', [
+      {label: 'Data', field: 'data'},
+      {label: 'Local', field: 'local'},
+      {label: 'Tipo', field: 'tipo'},
+      {label: 'Status', field: 'status'},
+      {label: 'Descrição', field: 'desc'}
+    ]],
+
+    visionList: ['vision', [
+      {label: 'Área', field: 'area'},
+      {label: 'Item', field: 'item'},
+      {label: 'Resultado', field: 'resultado'},
+      {label: 'Responsável', field: 'resp'},
+      {label: 'Observação', field: 'obs'}
+    ]]
+  };
+
+  Object.entries(tables).forEach(([elementId, config]) => {
+    const element = document.getElementById(elementId);
+
+    if (element) {
+      element.innerHTML = makeTable(config[0], config[1]);
+    }
+  });
+
+  const recent = document.getElementById('recent');
+
+  if (recent) {
+    const all = [
+      ...inspections.map(x => ({
+        type: 'Inspeção',
+        name: x.area,
+        date: x.createdAt
+      })),
+      ...risks.map(x => ({
+        type: 'Risco',
+        name: x.perigo,
+        date: x.createdAt
+      })),
+      ...epis.map(x => ({
+        type: 'EPI',
+        name: x.epi + ' - ' + x.pessoa,
+        date: x.createdAt
+      })),
+      ...incidents.map(x => ({
+        type: 'Ocorrência',
+        name: x.desc,
+        date: x.createdAt
+      }))
+    ].sort((a, b) => b.date.localeCompare(a.date));
+
+    recent.innerHTML = all.length
+      ? all.slice(0, 6).map(item => `
+          <div class="item">
+            <div>
+              <b>${safe(item.type)}</b>
+              <small>${safe(item.name)}</small>
+            </div>
+            <small>${safe(item.date)}</small>
+          </div>
+        `).join('')
+      : '<div class="empty">Nenhuma atividade registrada.</div>';
+  }
+
+  const report = document.getElementById('reportSummary');
+
+  if (report) {
+    report.innerHTML = `
+      <p>Inspeções registradas: <strong>${inspections.length}</strong></p>
+      <p>Riscos identificados: <strong>${risks.length}</strong></p>
+      <p>Verificações de EPI: <strong>${epis.length}</strong></p>
+      <p>Pendências de EPI: <strong>${epis.filter(x => x.status !== 'Conforme').length}</strong></p>
+      <p>Incidentes registrados: <strong>${incidents.length}</strong></p>
+      <p>Registros visuais: <strong>${vision.length}</strong></p>
+    `;
+  }
+}
+
+function connectForm(formId, key, fields, message) {
+  const form = document.getElementById(formId);
+
+  if (!form) return;
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+
+    const formData = new FormData(form);
+    const item = {};
+
+    fields.forEach(field => {
+      item[field] = formData.get(field) || '';
+    });
+
+    addData(key, item);
+    form.reset();
+
+    alert(message);
+  });
+}
+
+connectForm('inspectionForm', 'inspections',
+  ['area', 'responsavel', 'tipo', 'resultado', 'obs'],
+  'Inspeção registrada com sucesso!');
+
+connectForm('riskForm', 'risks',
+  ['area', 'perigo', 'sev', 'status', 'acao'],
+  'Risco registrado com sucesso!');
+
+connectForm('epiForm', 'epis',
+  ['pessoa', 'epi', 'status', 'data', 'obs'],
+  'Verificação de EPI registrada com sucesso!');
+
+connectForm('incidentForm', 'incidents',
+  ['data', 'local', 'tipo', 'status', 'desc'],
+  'Ocorrência registrada com sucesso!');
+
+connectForm('visionForm', 'vision',
+  ['area', 'item', 'resultado', 'resp', 'obs'],
+  'Registro visual salvo com sucesso!');
+
+const visionFile = document.getElementById('visionFile');
+const visionPreview = document.getElementById('visionPreview');
+
+if (visionFile && visionPreview) {
+  visionFile.addEventListener('change', () => {
+    const file = visionFile.files[0];
+
+    if (!file) {
+      visionPreview.removeAttribute('src');
+      visionPreview.style.display = 'none';
+      return;
+    }
+
+    if (!file.type.startsWith('image/')) {
+      alert('Selecione um arquivo de imagem válido.');
+      visionFile.value = '';
+      return;
+    }
+
+    const url = URL.createObjectURL(file);
+    visionPreview.src = url;
+    visionPreview.style.display = 'block';
+  });
+}
+
+function exportCSV() {
+  const all = [];
+
+  Object.keys(keys).forEach(key => {
+    getData(key).forEach(item => {
+      all.push({
+        categoria: key,
+        ...item
+      });
+    });
+  });
+
+  if (!all.length) {
+    alert('Não existem dados para exportar.');
+    return;
+  }
+
+  const headers = [...new Set(
+    all.flatMap(item => Object.keys(item))
+  )];
+
+  const csv = [
+    headers.join(';'),
+    ...all.map(item => headers.map(header =>
+      `"${String(item[header] ?? '').replace(/"/g, '""')}"`
+    ).join(';'))
+  ].join('\n');
+
+  const blob = new Blob(
+    ['\uFEFF' + csv],
+    {type: 'text/csv;charset=utf-8;'}
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+
+  link.href = url;
+  link.download = 'relatorio-safety-intelligence.csv';
+  link.click();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function clearData() {
+  if (!confirm('Tem certeza que deseja apagar todos os registros deste navegador?')) {
+    return;
+  }
+
+  Object.values(keys).forEach(key => {
+    localStorage.removeItem(key);
+  });
+
+  render();
+  alert('Registros locais apagados.');
+}
+
+render();
+
 
 document.querySelectorAll('.nav button').forEach(button => {
   button.addEventListener('click', () => {
